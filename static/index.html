@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анализ продаж на маркетплейсах</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='8' width='4' height='7' rx='1' fill='%23257de0'/><rect x='6' y='4' width='4' height='11' rx='1' fill='%23257de0'/><rect x='11' y='1' width='4' height='14' rx='1' fill='%23f47230'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-title">
+      <h1>Анализ продаж</h1>
+      <p id="file-info">Загружаю данные…</p>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="api/demo.xlsx" download>Скачать пример</a>
+      <button class="btn" id="demo-btn" type="button" hidden>Открыть демо</button>
+      <button class="btn primary" id="upload-btn" type="button">Загрузить таблицу</button>
+      <input type="file" id="file-input" accept=".xlsx,.xlsm,.csv,.tsv" hidden>
+    </div>
+  </header>
+
+  <div id="message" class="message" role="alert" hidden></div>
+
+  <div class="layout">
+    <main id="main" aria-busy="true">
+      <div class="filters">
+        <label>Период <select id="f-period"></select></label>
+        <label>Площадка <select id="f-marketplace"></select></label>
+        <label>Категория <select id="f-category"></select></label>
+        <span id="compare" class="muted"></span>
+      </div>
+      <div id="notes" class="notes" hidden></div>
+      <p id="empty" class="empty" hidden>В этом срезе нет продаж. Выберите другой период, площадку или категорию.</p>
+
+      <div id="content" hidden>
+        <section id="headline" class="headline" hidden>
+          <div>
+            <h2 id="headline-text"></h2>
+            <p id="headline-drivers"></p>
+          </div>
+          <button class="btn" id="ask-why" type="button">Разобрать с AI</button>
+        </section>
+        <section id="kpis" class="kpis" aria-label="Ключевые показатели"></section>
+        <div class="grid">
+          <section class="card" data-chart="trend"></section>
+          <section class="card" data-chart="margin"></section>
+          <section class="card" data-chart="factors"></section>
+          <section class="card" data-chart="costs"></section>
+          <section class="card wide" data-chart="products"></section>
+        </div>
+        <section class="card">
+          <div class="card-head"><div><h3>Товары</h3><p id="products-hint"></p></div></div>
+          <div class="table-wrap"><table id="products" class="products"></table></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="chat" id="chat" aria-label="AI-ассистент">
+      <div class="chat-head">
+        <div>
+          <h2>AI-ассистент</h2>
+          <p id="chat-scope" class="muted"></p>
+        </div>
+        <button class="btn small" id="chat-clear" type="button" hidden>Новый диалог</button>
+      </div>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <form class="chat-form" id="chat-form">
+        <textarea id="chat-input" rows="2" maxlength="4000" aria-label="Вопрос ассистенту" placeholder="Спросите о продажах"></textarea>
+        <button class="btn primary" id="chat-send" type="submit">Спросить</button>
+      </form>
+    </aside>
+  </div>
+  <a class="btn primary to-chat" href="#chat">Спросить AI</a>
+  <div id="drop" class="drop" hidden>Отпустите файл .xlsx или .csv</div>
+
+  <script src="vendor/echarts.common.min.js"></script>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
