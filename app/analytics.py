@@ -295,8 +295,8 @@ def simulate(
     profit = contribution * units - ads
     break_even = ((s["profit"] + ads) / contribution - 1) * 100 if contribution > 0 else None
     return {
-        "before": {"revenue": _round(s["revenue"]), "profit": _round(s["profit"]), "margin": _round(_ratio(s["profit"], s["revenue"]), 1)},
-        "after": {"revenue": _round(revenue), "profit": _round(profit), "margin": _round(_ratio(profit, revenue), 1)},
+        "before": {"revenue": _round(s["revenue"]), "profit": _round(s["profit"]), "margin": _round(_ratio(s["profit"], s["revenue"]), 1), "ad_share": _round(_ratio(s["ads"], s["revenue"]), 1)},
+        "after": {"revenue": _round(revenue), "profit": _round(profit), "margin": _round(_ratio(profit, revenue), 1), "ad_share": _round(_ratio(ads, revenue), 1)},
         "profit_change": _round(profit - s["profit"]),
         "units_change_pct_that_keeps_profit_unchanged": _round(break_even, 1),
     }

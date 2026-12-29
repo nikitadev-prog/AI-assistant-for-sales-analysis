@@ -126,6 +126,7 @@ def test_monthly_data():
 def test_simulation(demo):
     same = analytics.simulate(demo.df)
     assert same["profit_change"] == 0 and same["units_change_pct_that_keeps_profit_unchanged"] == 0
+    assert same["before"] == same["after"]
     raised = analytics.simulate(demo.df, price_pct=10)
     drop = raised["units_change_pct_that_keeps_profit_unchanged"]
     assert drop < 0
